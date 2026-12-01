@@ -127,6 +127,7 @@ CLI_PACKAGES=(
   gnutls-bin
   grep
   htop
+  btop
   jq
   libbcpkix-java
   libbcprov-java
@@ -137,16 +138,25 @@ CLI_PACKAGES=(
   libgdbm-dev
   libgnutls28-dev
   libjansson-dev
+  liblua5.2-0
+  liblua5.3-0
+  liblua5.4-0
+  libluajit-5.1-2
+  libluajit-5.1-common
   libncurses5-dev
   libnss3-tools
   libpam0g-dev
   libreadline-dev
   libssl-dev
+  libtexlua53
+  libtexluajit2
   libtool-bin
   libxml2-dev
   libxslt1-dev
   libyaml-dev
   lm-sensors
+  lua-lpeg
+  lua-luv
   make
   maven
   mkcert
@@ -162,6 +172,7 @@ CLI_PACKAGES=(
   pkg-config
   plocate
   python3
+  python3-pip
   rar
   sed
   silversearcher-ag
@@ -214,8 +225,6 @@ UI_PACKAGES=(
   ttf-mscorefonts-installer
   ubuntu-restricted-extras
   viewnior
-  virtualbox
-  virtualbox-guest-additions-iso
   xclip
   xdg-desktop-portal-gtk
   xmlto
@@ -227,13 +236,13 @@ UI_PACKAGES=(
   libxcb-xfixes0-dev
   libxkbcommon-dev
   wezterm
-  firefox
+#  firefox
 )
 
 echo >&2 "Updating package lists..."
 
 echo >&2 "Configuring repos"
-configure_firefox_repo
+#configure_firefox_repo
 configure_wezterm_repo
 install_docker
 install_nvidia_drivers

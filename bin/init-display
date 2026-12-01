@@ -58,6 +58,7 @@ DEFAULT_BRIGHTNESS="${DEFAULT_BRIGHTNESS:-"1.0"}"
 echo >&2 "Default output: $DEFAULT_OUTPUT @ $DEFAULT_RESOLUTION"
 
 XRANDR=$(xrandr)
+VIRTUAL_OUTPUT=$(awk '$2 == "connected" && $1 ~ /^Virtual-/ {print $1; exit}' <<< "$XRANDR")
 DP_0_CONNECTED=$(echo  -e "$XRANDR" | awk '$2 == "connected" && $1 !~ "eDP-1" {print $1}' | grep 'DP-0$')
 DP_1_CONNECTED=$(echo  -e "$XRANDR" | awk '$2 == "connected" && $1 !~ "eDP-1" {print $1}' | grep 'DP-1$')
 DISPLAY_PORT_1_CONNECTED=$(echo  -e "$XRANDR" | awk '$2 == "connected" && $1 !~ "eDP-1" {print $1}' | grep 'DisplayPort-1$')
@@ -96,7 +97,16 @@ if command -v nvidia-settings &> /dev/null; then
   nvidia-settings --assign CurrentMetaMode="nvidia-auto-select { ForceFullCompositionPipeline = On }"
 fi
 
-if [[ -n ${HDMI_0_CONNECTED-} && -n ${DP_0_CONNECTED-} && -n ${DP_2_CONNECTED-} && -n ${DP_4_CONNECTED-} ]]; then
+if [[ -n ${VIRTUAL_OUTPUT-} ]]; then
+  echo >&2 "Using virtual display $VIRTUAL_OUTPUT at 1920x1080@60"
+  if grep -A40 "^${VIRTUAL_OUTPUT} connected" <<< "$XRANDR" | grep -q '1920x1080'; then
+    xrandr --output "$VIRTUAL_OUTPUT" --mode 1920x1080 --rate 60 --primary
+  else
+    echo >&2 "1920x1080 is unavailable; using the preferred virtual mode"
+    xrandr --output "$VIRTUAL_OUTPUT" --auto --primary
+  fi
+  update_i3_config "$VIRTUAL_OUTPUT" "$VIRTUAL_OUTPUT" "$VIRTUAL_OUTPUT"
+elif [[ -n ${HDMI_0_CONNECTED-} && -n ${DP_0_CONNECTED-} && -n ${DP_2_CONNECTED-} && -n ${DP_4_CONNECTED-} ]]; then
   xrandr \
     --output HDMI-0         --mode 2560x1080              --pos 0x1138 --rotate normal \
     --output DP-2 --primary --mode 2560x1080 --rate 59.94 --pos 2734x0 --rotate left \

@@ -15,6 +15,11 @@ cd "$APPIMAGE_DIR"
 curl -fSsL -O "https://github.com/neovim/neovim/releases/download/stable/$APPIMAGE"
 chmod u+x "$APPIMAGE"
 "./$APPIMAGE" --appimage-extract
+chmod -R go+rX ~/software/neovim-appimage/squashfs-root/
 
 rm -f "$HOME/bin/nvim"
-sudo cp -rv "$APPIMAGE_DIR"/squashfs-root/usr/* /usr/
+sudo mkdir -p /usr/local/share/nvim
+sudo rm -rvf /usr/local/share/nvim
+sudo cp -a "$APPIMAGE_DIR"/squashfs-root/usr/* /usr/
+sudo ln -s /usr/share/nvim /usr/local/share/nvim
+sudo chmod -Rc go+rX /usr/share/nvim /usr/local/share/nvim /usr/bin/nvim /usr/lib/nvim

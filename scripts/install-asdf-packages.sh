@@ -11,11 +11,8 @@ touch "$HOME/.tool-versions"
 
 export MAKEFLAGS=-j10
 
-asdf plugin add zoxide https://github.com/nyrst/asdf-zoxide.git
-
-asdf plugin add kpt
-asdf install kpt v1.0.0-beta.24
-asdf set --home kpt v1.0.0-beta.24
+#asdf plugin add zoxide https://github.com/nyrst/asdf-zoxide.git
+#  zoxide
 
 PLUGIN_LIST=(
   awscli
@@ -36,7 +33,6 @@ PLUGIN_LIST=(
   terraform
   terraform-ls
   tflint
-  zoxide
 
   #nodejs
   #ruby

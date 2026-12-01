@@ -41,8 +41,8 @@ elif [[ $ID == "ubuntu" ]]; then
 
   if [[ -f "${PYTHON_CERTS-}" ]]; then
     echo >&2 "Updating Python certs: $PYTHON_CERTS"
-    cp "$PYTHON_CERTS" "${PYTHON_CERTS}.bak"
-    cp "$ETC_CA_BUNDLE" "$PYTHON_CERTS"
+    sudo cp -a "$PYTHON_CERTS" "${PYTHON_CERTS}.bak"
+    sudo cp -a "$ETC_CA_BUNDLE" "$PYTHON_CERTS" || true
   fi
 
   if [[ "$FIX_FIREFOX_CERTS" -eq 1 ]]; then
